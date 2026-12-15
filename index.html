@@ -107,12 +107,17 @@ footer{text-align:center;color:var(--muted);padding:30px 15px;font-size:14px}
 <button onclick="calcSI()">Calculate</button><div id="siResult" class="result"></div>
 </section>
 
+
 <!-- Age Calculator -->
 <section class="card">
-<h2>Age Calculator</h2><p>Calculate exact age from birth date.</p>
-<label>Date of birth</label><input id="dob" type="date">
-<button onclick="calcAge()">Calculate</button><div id="ageResult" class="result"></div>
+<h2>Age Calculator</h2>
+<p>Calculate exact age from birth date.</p>
+<label>Date of birth</label>
+<input id="dob" type="date">
+<button onclick="calcAge()">Calculate</button>
+<div id="ageCalcResult" style="margin-top: 15px;"></div>
 </section>
+    
 <!-- Age in Days Calculator -->
 <section class="card">
 <h2>Age & Days Calculator</h2>
@@ -174,7 +179,7 @@ function calcAttendance(){let a=n('attended'),t=n('classes');if(!valid(a,t)||t<=
 function calcRequired(){let a=n('ra'),t=n('rt'),p=n('target');if(!valid(a,t,p)||t<0||a<0||a>t||p<=0||p>=100)return out('requiredResult','Enter valid values.');let x=Math.ceil((p*t/100-a)/(1-p/100));out('requiredResult',x<=0?'You already meet the target.':`Attend next ${x} class${x===1?'':'es'} consecutively to reach ${p}%.`)}
 function calcDateDiff(){let d1=new Date(document.getElementById('startDate').value), d2=new Date(document.getElementById('endDate').value); if(isNaN(d1)||isNaN(d2))return out('dateResult','Select both start and end dates.'); let diffTime=d2-d1; let diffDays=Math.ceil(diffTime/(1000*60*60*24)); out('dateResult',diffDays<0?`Deadline passed by ${Math.abs(diffDays)} days.`:`${diffDays} day(s) remaining.`)}
 function calcSI(){let p=n('siP'),r=n('siR'),t=n('siT');if(!valid(p,r,t)||p<0||r<0||t<0)return out('siResult','Enter valid values.');let i=p*r*t/100;out('siResult',`Interest: ${i.toFixed(2)} • Total: ${(p+i).toFixed(2)}`)}
-function calcAge(){let d=new Date(document.getElementById('dob').value);if(isNaN(d))return out('ageResult','Select your date of birth.');let now=new Date();if(d>now)return out('ageResult','Date of birth cannot be in the future.');let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}out('ageResult',`Age: ${y} years, ${m} months, ${day} days`)}
+function calcAge(){let d=new Date(document.getElementById("ageCalcResult")('dob').value);if(isNaN(d))return out('ageResult','Select your date of birth.');let now=new Date();if(d>now)return out('ageResult','Date of birth cannot be in the future.');let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}out('ageResult',`Age: ${y} years, ${m} months, ${day} days`)}
 function appSci(val){let inp=document.getElementById('sciInput');inp.value+=val;}
 function calcSci(){let expr=document.getElementById('sciInput').value;try{let clean=expr.replace(/sin\(/g,'Math.sin(Math.PI/180*').replace(/cos\(/g,'Math.cos(Math.PI/180*').replace(/tan\(/g,'Math.tan(Math.PI/180*').replace(/sqrt\(/g,'Math.sqrt(');let res=eval(clean);out('sciResult',`Result: ${Number.isFinite(res)?res.toFixed(4):'Error'}`);}catch(e){out('sciResult','Invalid Expression');}}
 function calculateAge() {
